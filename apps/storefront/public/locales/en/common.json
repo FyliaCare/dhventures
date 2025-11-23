@@ -1,0 +1,37 @@
+{
+  "site": {
+    "title": "Afri-Mall - Ghana China Trade Platform",
+    "description": "Your trusted e-commerce platform connecting Ghana and China"
+  },
+  "header": {
+    "welcome": "Welcome to Afri-Mall",
+    "searchPlaceholder": "Search products...",
+    "search": "Search",
+    "login": "Login / Register"
+  },
+  "nav": {
+    "allProducts": "All Products",
+    "categories": "Categories",
+    "deals": "Deals",
+    "wholesale": "Wholesale",
+    "trackOrder": "Track Order"
+  },
+  "footer": {
+    "description": "Connecting Ghana and China through seamless trade.",
+    "quickLinks": "Quick Links",
+    "aboutUs": "About Us",
+    "contactUs": "Contact Us",
+    "faq": "FAQ",
+    "shippingInfo": "Shipping Info",
+    "customerService": "Customer Service",
+    "returns": "Returns & Refunds",
+    "warranty": "Warranty",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "contact": "Contact",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Business Hours",
+    "rights": "All rights reserved."
+  }
+}

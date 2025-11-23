@@ -1,0 +1,91 @@
+services:
+  # API Gateway - NestJS Backend
+  - type: web
+    name: dhventures-api
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: npm ci && npm run build:api
+    startCommand: npm run start:api
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: DB_TYPE
+        value: postgres
+      - key: DB_HOST
+        fromDatabase:
+          name: dhventures-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: dhventures-db
+          property: port
+      - key: DB_USERNAME
+        fromDatabase:
+          name: dhventures-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: dhventures-db
+          property: password
+      - key: DB_DATABASE
+        fromDatabase:
+          name: dhventures-db
+          property: database
+      - key: DB_SYNCHRONIZE
+        value: false
+      - key: DB_LOGGING
+        value: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: 7d
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: REDIS_ENABLED
+        value: false
+      - key: KAFKA_ENABLED
+        value: false
+      - key: CORS_ORIGINS
+        value: https://dhventures.onrender.com,https://www.dhventures.com
+    healthCheckPath: /health
+
+  # Storefront - Next.js Frontend
+  - type: web
+    name: dhventures-storefront
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: npm ci && npm run build:storefront
+    startCommand: npm run start:storefront
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: NEXT_PUBLIC_API_URL
+        value: https://dhventures-api.onrender.com
+      - key: NEXT_PUBLIC_GRAPHQL_URL
+        value: https://dhventures-api.onrender.com/graphql
+      - key: NEXT_PUBLIC_WS_URL
+        value: wss://dhventures-api.onrender.com
+      - key: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: NEXT_PUBLIC_GA_TRACKING_ID
+        sync: false
+      - key: NEXTAUTH_URL
+        value: https://dhventures.onrender.com
+      - key: NEXTAUTH_SECRET
+        generateValue: true
+    healthCheckPath: /
+
+  # PostgreSQL Database
+databases:
+  - name: dhventures-db
+    databaseName: dhventures
+    plan: starter
+    region: oregon

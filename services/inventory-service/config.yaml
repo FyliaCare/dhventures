@@ -1,0 +1,26 @@
+environment: development
+
+server:
+  port: 8001
+  read_timeout: 30
+  write_timeout: 30
+  idle_timeout: 60
+
+database:
+  host: 127.0.0.1
+  port: 5432
+  user: afrimall
+  password: postgres123
+  name: afrimall_inventory
+  ssl_mode: disable
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+
+kafka:
+  brokers:
+    - localhost:9092
+  topic: inventory-events

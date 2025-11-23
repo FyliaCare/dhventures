@@ -1,0 +1,41 @@
+{
+  "name": "afri-mall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud-native e-commerce platform for Ghana-China trade corridor",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:api": "npm run build --workspace=services/api-gateway",
+    "build:storefront": "npm run build --workspace=apps/storefront",
+    "start:api": "node services/api-gateway/dist/main.js",
+    "start:storefront": "npm run start --workspace=apps/storefront",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "infra:start": "docker-compose -f infrastructure/docker-compose.infra.yml up -d",
+    "infra:stop": "docker-compose -f infrastructure/docker-compose.infra.yml down",
+    "db:migrate": "cd services/api-gateway && npm run migration:run",
+    "db:seed": "cd services/api-gateway && npm run seed",
+    "postinstall": "npm run build:api"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "prettier": "^3.1.0",
+    "turbo": "^1.11.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

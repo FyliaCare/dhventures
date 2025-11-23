@@ -1,0 +1,25 @@
+# DH Ventures - Robots.txt
+User-agent: *
+Allow: /
+Allow: /products
+Allow: /products/*
+Allow: /about
+Allow: /contact
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api
+Disallow: /api/*
+Disallow: /auth
+Disallow: /cart
+Disallow: /checkout
+Disallow: /orders
+
+# Sitemap
+Sitemap: https://dhventures.com/sitemap.xml
+
+# Crawl-delay for specific bots
+User-agent: Googlebot
+Crawl-delay: 0
+
+User-agent: Bingbot
+Crawl-delay: 1
